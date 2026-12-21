@@ -1,0 +1,4690 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-21T19:22:18.196578+00:00",
+  "git_sha": "unknown",
+  "fake": true,
+  "task_hash": "648ce0b6ff01ef95737179f69b966a03fae4598bddf6322b821c9bd2620567a1",
+  "config": {
+    "limits": {
+      "num_ctx": 8192,
+      "retry_cap": 3,
+      "loop_threshold": 3,
+      "max_steps": 12,
+      "max_tokens": 512,
+      "tool_output_cap": 4000,
+      "tool_timeout_s": 5.0,
+      "temperature": 0.0,
+      "seed": 0,
+      "system_prompt_chars": 445
+    },
+    "runs_per_task": 1,
+    "temps": [
+      0.0
+    ],
+    "primary_temp": 0.0,
+    "seed_base": 1000
+  },
+  "models": {
+    "subject": {
+      "tag": "llama3.2",
+      "digest": "fake-digest-llama3.2"
+    },
+    "large": {
+      "tag": "llama3.2",
+      "digest": "fake-digest-llama3.2"
+    }
+  },
+  "router": {
+    "n": 30,
+    "correct": 30,
+    "accuracy": 1.0,
+    "misses": []
+  },
+  "arms": {
+    "A": {
+      "label": "Subject model, model-owned loop",
+      "owner": "model",
+      "role": "subject",
+      "tag": "llama3.2",
+      "digest": "fake-digest-llama3.2",
+      "validate": true,
+      "retries": true,
+      "splits": {
+        "all": {
+          "n_tasks": 30,
+          "n_excluded_tasks": 0,
+          "valid_runs": 30,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 30,
+            "n": 30,
+            "rate": 1.0,
+            "ci": [
+              0.886482908609522,
+              1.0
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 30,
+            "n": 30,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 30,
+            "n": 30
+          },
+          "errors": {
+            "invalid_json": 0,
+            "schema_violation": 0,
+            "wrong_tool": 4,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 4,
+          "tool_calls": 61,
+          "error_rate": 0.06557377049180328,
+          "retries_mean": 0.13333333333333333,
+          "steps_mean": 2.033333333333333,
+          "latency_ms_mean": 4.575
+        },
+        "dev": {
+          "n_tasks": 20,
+          "n_excluded_tasks": 0,
+          "valid_runs": 20,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci": [
+              0.8388698745050667,
+              0.9999999999999998
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 20,
+            "n": 20,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 20,
+            "n": 20
+          },
+          "errors": {
+            "invalid_json": 0,
+            "schema_violation": 0,
+            "wrong_tool": 1,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 1,
+          "tool_calls": 40,
+          "error_rate": 0.025,
+          "retries_mean": 0.05,
+          "steps_mean": 2.0,
+          "latency_ms_mean": 4.935
+        },
+        "held_out": {
+          "n_tasks": 10,
+          "n_excluded_tasks": 0,
+          "valid_runs": 10,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 10,
+            "n": 10,
+            "rate": 1.0,
+            "ci": [
+              0.7224598312333834,
+              1.0
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 10,
+            "n": 10,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 10,
+            "n": 10
+          },
+          "errors": {
+            "invalid_json": 0,
+            "schema_violation": 0,
+            "wrong_tool": 3,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 3,
+          "tool_calls": 21,
+          "error_rate": 0.14285714285714285,
+          "retries_mean": 0.3,
+          "steps_mean": 2.1,
+          "latency_ms_mean": 3.8549999999999995
+        }
+      }
+    },
+    "B": {
+      "label": "Subject model, code-owned plan",
+      "owner": "code",
+      "role": "subject",
+      "tag": "llama3.2",
+      "digest": "fake-digest-llama3.2",
+      "validate": true,
+      "retries": true,
+      "splits": {
+        "all": {
+          "n_tasks": 30,
+          "n_excluded_tasks": 0,
+          "valid_runs": 30,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 30,
+            "n": 30,
+            "rate": 1.0,
+            "ci": [
+              0.886482908609522,
+              1.0
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 30,
+            "n": 30,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 30,
+            "n": 30
+          },
+          "errors": {
+            "invalid_json": 4,
+            "schema_violation": 0,
+            "wrong_tool": 0,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 4,
+          "tool_calls": 61,
+          "error_rate": 0.06557377049180328,
+          "retries_mean": 0.13333333333333333,
+          "steps_mean": 1.9,
+          "latency_ms_mean": 3.486000000000002
+        },
+        "dev": {
+          "n_tasks": 20,
+          "n_excluded_tasks": 0,
+          "valid_runs": 20,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci": [
+              0.8388698745050667,
+              0.9999999999999998
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 20,
+            "n": 20,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 20,
+            "n": 20
+          },
+          "errors": {
+            "invalid_json": 3,
+            "schema_violation": 0,
+            "wrong_tool": 0,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 3,
+          "tool_calls": 42,
+          "error_rate": 0.07142857142857142,
+          "retries_mean": 0.15,
+          "steps_mean": 1.95,
+          "latency_ms_mean": 4.100500000000002
+        },
+        "held_out": {
+          "n_tasks": 10,
+          "n_excluded_tasks": 0,
+          "valid_runs": 10,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 10,
+            "n": 10,
+            "rate": 1.0,
+            "ci": [
+              0.7224598312333834,
+              1.0
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 10,
+            "n": 10,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 10,
+            "n": 10
+          },
+          "errors": {
+            "invalid_json": 1,
+            "schema_violation": 0,
+            "wrong_tool": 0,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 1,
+          "tool_calls": 19,
+          "error_rate": 0.05263157894736842,
+          "retries_mean": 0.1,
+          "steps_mean": 1.8,
+          "latency_ms_mean": 2.2569999999999997
+        }
+      }
+    },
+    "C": {
+      "label": "Larger model, model-owned loop",
+      "owner": "model",
+      "role": "large",
+      "tag": "llama3.2",
+      "digest": "fake-digest-llama3.2",
+      "validate": true,
+      "retries": true,
+      "splits": {
+        "all": {
+          "n_tasks": 30,
+          "n_excluded_tasks": 0,
+          "valid_runs": 30,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 30,
+            "n": 30,
+            "rate": 1.0,
+            "ci": [
+              0.886482908609522,
+              1.0
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 30,
+            "n": 30,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 30,
+            "n": 30
+          },
+          "errors": {
+            "invalid_json": 0,
+            "schema_violation": 0,
+            "wrong_tool": 7,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 7,
+          "tool_calls": 64,
+          "error_rate": 0.109375,
+          "retries_mean": 0.23333333333333334,
+          "steps_mean": 2.1333333333333333,
+          "latency_ms_mean": 4.027666666666666
+        },
+        "dev": {
+          "n_tasks": 20,
+          "n_excluded_tasks": 0,
+          "valid_runs": 20,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci": [
+              0.8388698745050667,
+              0.9999999999999998
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 20,
+            "n": 20,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 20,
+            "n": 20
+          },
+          "errors": {
+            "invalid_json": 0,
+            "schema_violation": 0,
+            "wrong_tool": 5,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 5,
+          "tool_calls": 44,
+          "error_rate": 0.11363636363636363,
+          "retries_mean": 0.25,
+          "steps_mean": 2.2,
+          "latency_ms_mean": 4.907000000000001
+        },
+        "held_out": {
+          "n_tasks": 10,
+          "n_excluded_tasks": 0,
+          "valid_runs": 10,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 10,
+            "n": 10,
+            "rate": 1.0,
+            "ci": [
+              0.7224598312333834,
+              1.0
+            ]
+          },
+          "run_success_rate": 1.0,
+          "pass_k": {
+            "k": 10,
+            "n": 10,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 10,
+            "n": 10
+          },
+          "errors": {
+            "invalid_json": 0,
+            "schema_violation": 0,
+            "wrong_tool": 2,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 2,
+          "tool_calls": 20,
+          "error_rate": 0.1,
+          "retries_mean": 0.2,
+          "steps_mean": 2.0,
+          "latency_ms_mean": 2.2690000000000006
+        }
+      }
+    },
+    "D": {
+      "label": "Subject model, code-owned plan, no validation/retries",
+      "owner": "code",
+      "role": "subject",
+      "tag": "llama3.2",
+      "digest": "fake-digest-llama3.2",
+      "validate": false,
+      "retries": false,
+      "splits": {
+        "all": {
+          "n_tasks": 30,
+          "n_excluded_tasks": 0,
+          "valid_runs": 30,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 27,
+            "n": 30,
+            "rate": 0.9,
+            "ci": [
+              0.7437855868473338,
+              0.9654007400402839
+            ]
+          },
+          "run_success_rate": 0.9,
+          "pass_k": {
+            "k": 27,
+            "n": 30,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 27,
+            "n": 30
+          },
+          "errors": {
+            "invalid_json": 3,
+            "schema_violation": 0,
+            "wrong_tool": 0,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 3,
+          "tool_calls": 53,
+          "error_rate": 0.05660377358490566,
+          "retries_mean": 0.0,
+          "steps_mean": 1.7666666666666666,
+          "latency_ms_mean": 2.8666666666666667
+        },
+        "dev": {
+          "n_tasks": 20,
+          "n_excluded_tasks": 0,
+          "valid_runs": 20,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 18,
+            "n": 20,
+            "rate": 0.9,
+            "ci": [
+              0.6989617935882066,
+              0.9721341060158467
+            ]
+          },
+          "run_success_rate": 0.9,
+          "pass_k": {
+            "k": 18,
+            "n": 20,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 18,
+            "n": 20
+          },
+          "errors": {
+            "invalid_json": 2,
+            "schema_violation": 0,
+            "wrong_tool": 0,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 2,
+          "tool_calls": 36,
+          "error_rate": 0.05555555555555555,
+          "retries_mean": 0.0,
+          "steps_mean": 1.8,
+          "latency_ms_mean": 3.3305000000000007
+        },
+        "held_out": {
+          "n_tasks": 10,
+          "n_excluded_tasks": 0,
+          "valid_runs": 10,
+          "excluded_runs": 0,
+          "task_success": {
+            "k": 9,
+            "n": 10,
+            "rate": 0.9,
+            "ci": [
+              0.5958436145024278,
+              0.9821242504842789
+            ]
+          },
+          "run_success_rate": 0.9,
+          "pass_k": {
+            "k": 9,
+            "n": 10,
+            "required_runs": 1
+          },
+          "temp0": {
+            "k": 9,
+            "n": 10
+          },
+          "errors": {
+            "invalid_json": 1,
+            "schema_violation": 0,
+            "wrong_tool": 0,
+            "wrong_value": 0,
+            "tool_error": 0,
+            "loop": 0
+          },
+          "error_total": 1,
+          "tool_calls": 17,
+          "error_rate": 0.058823529411764705,
+          "retries_mean": 0.0,
+          "steps_mean": 1.7,
+          "latency_ms_mean": 1.939
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "all": [
+      {
+        "pair": "B_vs_A",
+        "x": "B",
+        "y": "A",
+        "n_paired": 30,
+        "x_only": 0,
+        "y_only": 0,
+        "p_value": 1.0,
+        "effect_points": 0.0,
+        "x_rate": 1.0,
+        "y_rate": 1.0,
+        "intervals_overlap": true
+      },
+      {
+        "pair": "B_vs_C",
+        "x": "B",
+        "y": "C",
+        "n_paired": 30,
+        "x_only": 0,
+        "y_only": 0,
+        "p_value": 1.0,
+        "effect_points": 0.0,
+        "x_rate": 1.0,
+        "y_rate": 1.0,
+        "intervals_overlap": true
+      },
+      {
+        "pair": "B_vs_D",
+        "x": "B",
+        "y": "D",
+        "n_paired": 30,
+        "x_only": 3,
+        "y_only": 0,
+        "p_value": 0.25,
+        "effect_points": 9.999999999999998,
+        "x_rate": 1.0,
+        "y_rate": 0.9,
+        "intervals_overlap": true
+      }
+    ],
+    "dev": [
+      {
+        "pair": "B_vs_A",
+        "x": "B",
+        "y": "A",
+        "n_paired": 20,
+        "x_only": 0,
+        "y_only": 0,
+        "p_value": 1.0,
+        "effect_points": 0.0,
+        "x_rate": 1.0,
+        "y_rate": 1.0,
+        "intervals_overlap": true
+      },
+      {
+        "pair": "B_vs_C",
+        "x": "B",
+        "y": "C",
+        "n_paired": 20,
+        "x_only": 0,
+        "y_only": 0,
+        "p_value": 1.0,
+        "effect_points": 0.0,
+        "x_rate": 1.0,
+        "y_rate": 1.0,
+        "intervals_overlap": true
+      },
+      {
+        "pair": "B_vs_D",
+        "x": "B",
+        "y": "D",
+        "n_paired": 20,
+        "x_only": 2,
+        "y_only": 0,
+        "p_value": 0.5,
+        "effect_points": 9.999999999999998,
+        "x_rate": 1.0,
+        "y_rate": 0.9,
+        "intervals_overlap": true
+      }
+    ],
+    "held_out": [
+      {
+        "pair": "B_vs_A",
+        "x": "B",
+        "y": "A",
+        "n_paired": 10,
+        "x_only": 0,
+        "y_only": 0,
+        "p_value": 1.0,
+        "effect_points": 0.0,
+        "x_rate": 1.0,
+        "y_rate": 1.0,
+        "intervals_overlap": true
+      },
+      {
+        "pair": "B_vs_C",
+        "x": "B",
+        "y": "C",
+        "n_paired": 10,
+        "x_only": 0,
+        "y_only": 0,
+        "p_value": 1.0,
+        "effect_points": 0.0,
+        "x_rate": 1.0,
+        "y_rate": 1.0,
+        "intervals_overlap": true
+      },
+      {
+        "pair": "B_vs_D",
+        "x": "B",
+        "y": "D",
+        "n_paired": 10,
+        "x_only": 1,
+        "y_only": 0,
+        "p_value": 1.0,
+        "effect_points": 9.999999999999998,
+        "x_rate": 1.0,
+        "y_rate": 0.9,
+        "intervals_overlap": true
+      }
+    ]
+  },
+  "per_task": {
+    "A": {
+      "t01": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t02": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t03": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t04": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t05": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t06": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t07": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t08": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t09": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t10": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t11": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t12": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t13": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t14": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t15": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t16": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t17": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t18": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t19": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t20": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t21": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t22": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t23": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t24": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t25": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t26": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t27": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t28": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t29": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t30": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      }
+    },
+    "B": {
+      "t01": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 1,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t02": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t03": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t04": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t05": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t06": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t07": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t08": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t09": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t10": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 1,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t11": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t12": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 1,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t13": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t14": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t15": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t16": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t17": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t18": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 1,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t19": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t20": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t21": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t22": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t23": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t24": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t25": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t26": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t27": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t28": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t29": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t30": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      }
+    },
+    "C": {
+      "t01": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t02": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t03": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t04": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t05": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t06": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t07": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t08": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t09": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t10": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t11": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t12": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t13": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t14": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t15": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t16": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t17": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t18": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t19": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t20": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t21": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t22": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t23": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t24": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t25": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t26": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t27": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 1,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t28": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t29": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t30": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      }
+    },
+    "D": {
+      "t01": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t02": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t03": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t04": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t05": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t06": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t07": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t08": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t09": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t10": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t11": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t12": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t13": {
+        "split": "dev",
+        "outcome": "fail",
+        "successes": 0,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": false,
+        "kinds": {
+          "invalid_json": 1,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t14": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t15": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t16": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t17": {
+        "split": "dev",
+        "outcome": "fail",
+        "successes": 0,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": false,
+        "kinds": {
+          "invalid_json": 1,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t18": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t19": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t20": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t21": {
+        "split": "held_out",
+        "outcome": "fail",
+        "successes": 0,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": false,
+        "kinds": {
+          "invalid_json": 1,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t22": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t23": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t24": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t25": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t26": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t27": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t28": {
+        "split": "dev",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t29": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      },
+      "t30": {
+        "split": "held_out",
+        "outcome": "success",
+        "successes": 1,
+        "valid": 1,
+        "excluded_runs": 0,
+        "pass_k": true,
+        "kinds": {
+          "invalid_json": 0,
+          "schema_violation": 0,
+          "wrong_tool": 0,
+          "wrong_value": 0,
+          "tool_error": 0,
+          "loop": 0
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "task_id": "t01",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 1,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.17,
+      "answer": "90",
+      "error": null
+    },
+    {
+      "task_id": "t02",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 2,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 2.82,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t03",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 3,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 3.2,
+      "answer": "675",
+      "error": null
+    },
+    {
+      "task_id": "t04",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 4,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.64,
+      "answer": "4000",
+      "error": null
+    },
+    {
+      "task_id": "t05",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 5,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.4,
+      "answer": "37",
+      "error": null
+    },
+    {
+      "task_id": "t06",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 6,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 15.35,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t07",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 7,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 14.03,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t08",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 8,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 18.71,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t09",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 9,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 15.97,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t10",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 10,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 11.63,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t11",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 11,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 4.66,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t12",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 12,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 3.31,
+      "answer": "27",
+      "error": null
+    },
+    {
+      "task_id": "t13",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 13,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 3.66,
+      "answer": "55",
+      "error": null
+    },
+    {
+      "task_id": "t14",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 14,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 4.5,
+      "answer": "84",
+      "error": null
+    },
+    {
+      "task_id": "t15",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 15,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 4.03,
+      "answer": "15",
+      "error": null
+    },
+    {
+      "task_id": "t16",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 16,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.42,
+      "answer": "16093.44",
+      "error": null
+    },
+    {
+      "task_id": "t17",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 17,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.13,
+      "answer": "373.15",
+      "error": null
+    },
+    {
+      "task_id": "t18",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 18,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.31,
+      "answer": "250000",
+      "error": null
+    },
+    {
+      "task_id": "t19",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 19,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.43,
+      "answer": "28",
+      "error": null
+    },
+    {
+      "task_id": "t20",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 20,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.97,
+      "answer": "49",
+      "error": null
+    },
+    {
+      "task_id": "t21",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 21,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.69,
+      "answer": "6",
+      "error": null
+    },
+    {
+      "task_id": "t22",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 22,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.23,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t23",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 23,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.63,
+      "answer": "blue",
+      "error": null
+    },
+    {
+      "task_id": "t24",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 24,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 3.49,
+      "answer": "3.14",
+      "error": null
+    },
+    {
+      "task_id": "t25",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 25,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.52,
+      "answer": "232",
+      "error": null
+    },
+    {
+      "task_id": "t26",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 26,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 3.0,
+      "answer": "300",
+      "error": null
+    },
+    {
+      "task_id": "t27",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 27,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.46,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t28",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 28,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.22,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t29",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 29,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.26,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t30",
+      "arm": "A",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 30,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.41,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t01",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 31,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "invalid_json"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 2,
+      "latency_ms": 1.95,
+      "answer": "90",
+      "error": null
+    },
+    {
+      "task_id": "t02",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 32,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 23.41,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t03",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 33,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.75,
+      "answer": "675",
+      "error": null
+    },
+    {
+      "task_id": "t04",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 34,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.21,
+      "answer": "4000",
+      "error": null
+    },
+    {
+      "task_id": "t05",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 35,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.42,
+      "answer": "37",
+      "error": null
+    },
+    {
+      "task_id": "t06",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 36,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 15.24,
+      "answer": "HELLO WORLD",
+      "error": null
+    },
+    {
+      "task_id": "t07",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 37,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 6.29,
+      "answer": "apple\nmango\npear",
+      "error": null
+    },
+    {
+      "task_id": "t08",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 38,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 4.17,
+      "answer": "the dog sat with another dog",
+      "error": null
+    },
+    {
+      "task_id": "t09",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 39,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 5.18,
+      "answer": "1\n2\n3",
+      "error": null
+    },
+    {
+      "task_id": "t10",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 40,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "invalid_json"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 2,
+      "latency_ms": 5.17,
+      "answer": "buy milk\ndone",
+      "error": null
+    },
+    {
+      "task_id": "t11",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 41,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 2.88,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t12",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 42,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "invalid_json"
+      ],
+      "attempts": 4,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 3.83,
+      "answer": "27",
+      "error": null
+    },
+    {
+      "task_id": "t13",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 43,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 2.96,
+      "answer": "55",
+      "error": null
+    },
+    {
+      "task_id": "t14",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 44,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 3.04,
+      "answer": "84",
+      "error": null
+    },
+    {
+      "task_id": "t15",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 45,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 2.68,
+      "answer": "15",
+      "error": null
+    },
+    {
+      "task_id": "t16",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 46,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.93,
+      "answer": "16093.44",
+      "error": null
+    },
+    {
+      "task_id": "t17",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 47,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.67,
+      "answer": "373.15",
+      "error": null
+    },
+    {
+      "task_id": "t18",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 48,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "invalid_json"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 2,
+      "latency_ms": 1.54,
+      "answer": "250000",
+      "error": null
+    },
+    {
+      "task_id": "t19",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 49,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.73,
+      "answer": "28",
+      "error": null
+    },
+    {
+      "task_id": "t20",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 50,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.68,
+      "answer": "49",
+      "error": null
+    },
+    {
+      "task_id": "t21",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 51,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.1,
+      "answer": "6",
+      "error": null
+    },
+    {
+      "task_id": "t22",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 52,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.03,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t23",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 53,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.73,
+      "answer": "blue",
+      "error": null
+    },
+    {
+      "task_id": "t24",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 54,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.64,
+      "answer": "3.14",
+      "error": null
+    },
+    {
+      "task_id": "t25",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 55,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.68,
+      "answer": "232",
+      "error": null
+    },
+    {
+      "task_id": "t26",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 56,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.75,
+      "answer": "300",
+      "error": null
+    },
+    {
+      "task_id": "t27",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 57,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.18,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t28",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 58,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.16,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t29",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 59,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.43,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t30",
+      "arm": "B",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 60,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.15,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t01",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 61,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.41,
+      "answer": "90",
+      "error": null
+    },
+    {
+      "task_id": "t02",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 62,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.14,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t03",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 63,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.22,
+      "answer": "675",
+      "error": null
+    },
+    {
+      "task_id": "t04",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 64,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.15,
+      "answer": "4000",
+      "error": null
+    },
+    {
+      "task_id": "t05",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 65,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 42.82,
+      "answer": "37",
+      "error": null
+    },
+    {
+      "task_id": "t06",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 66,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 14.06,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t07",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 67,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 4.98,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t08",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 68,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 4.21,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t09",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 69,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 6.34,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t10",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 70,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 4.47,
+      "answer": "done",
+      "error": null
+    },
+    {
+      "task_id": "t11",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 71,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 4.57,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t12",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 72,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 4,
+      "retries": 1,
+      "steps": 4,
+      "latency_ms": 3.57,
+      "answer": "27",
+      "error": null
+    },
+    {
+      "task_id": "t13",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 73,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 3.41,
+      "answer": "55",
+      "error": null
+    },
+    {
+      "task_id": "t14",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 74,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 3.78,
+      "answer": "84",
+      "error": null
+    },
+    {
+      "task_id": "t15",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 75,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 2.56,
+      "answer": "15",
+      "error": null
+    },
+    {
+      "task_id": "t16",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 76,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.38,
+      "answer": "16093.44",
+      "error": null
+    },
+    {
+      "task_id": "t17",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 77,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.12,
+      "answer": "373.15",
+      "error": null
+    },
+    {
+      "task_id": "t18",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 78,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.16,
+      "answer": "250000",
+      "error": null
+    },
+    {
+      "task_id": "t19",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 79,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.62,
+      "answer": "28",
+      "error": null
+    },
+    {
+      "task_id": "t20",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 80,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.44,
+      "answer": "49",
+      "error": null
+    },
+    {
+      "task_id": "t21",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 81,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 1.85,
+      "answer": "6",
+      "error": null
+    },
+    {
+      "task_id": "t22",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 82,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 1.53,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t23",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 83,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 1.93,
+      "answer": "blue",
+      "error": null
+    },
+    {
+      "task_id": "t24",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 84,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 2.24,
+      "answer": "3.14",
+      "error": null
+    },
+    {
+      "task_id": "t25",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 85,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 3,
+      "retries": 1,
+      "steps": 3,
+      "latency_ms": 1.98,
+      "answer": "232",
+      "error": null
+    },
+    {
+      "task_id": "t26",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 86,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.27,
+      "answer": "300",
+      "error": null
+    },
+    {
+      "task_id": "t27",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 87,
+      "status": "ok",
+      "success": true,
+      "kinds": [
+        "wrong_tool"
+      ],
+      "attempts": 1,
+      "retries": 1,
+      "steps": 1,
+      "latency_ms": 0.8,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t28",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 88,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.2,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t29",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 89,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.3,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t30",
+      "arm": "C",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 90,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.32,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t01",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 91,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.09,
+      "answer": "90",
+      "error": null
+    },
+    {
+      "task_id": "t02",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 92,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.59,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t03",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 93,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.15,
+      "answer": "675",
+      "error": null
+    },
+    {
+      "task_id": "t04",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 94,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.34,
+      "answer": "4000",
+      "error": null
+    },
+    {
+      "task_id": "t05",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 95,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 10.51,
+      "answer": "37",
+      "error": null
+    },
+    {
+      "task_id": "t06",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 96,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 13.45,
+      "answer": "HELLO WORLD",
+      "error": null
+    },
+    {
+      "task_id": "t07",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 97,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 5.87,
+      "answer": "apple\nmango\npear",
+      "error": null
+    },
+    {
+      "task_id": "t08",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 98,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 7.84,
+      "answer": "the dog sat with another dog",
+      "error": null
+    },
+    {
+      "task_id": "t09",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 99,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 5.9,
+      "answer": "1\n2\n3",
+      "error": null
+    },
+    {
+      "task_id": "t10",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 100,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 7.13,
+      "answer": "buy milk\ndone",
+      "error": null
+    },
+    {
+      "task_id": "t11",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 101,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 4.0,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t12",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 102,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 3.48,
+      "answer": "27",
+      "error": null
+    },
+    {
+      "task_id": "t13",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 103,
+      "status": "ok",
+      "success": false,
+      "kinds": [
+        "invalid_json"
+      ],
+      "attempts": 1,
+      "retries": 0,
+      "steps": 1,
+      "latency_ms": 0.5,
+      "answer": null,
+      "error": null
+    },
+    {
+      "task_id": "t14",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 104,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 3.33,
+      "answer": "84",
+      "error": null
+    },
+    {
+      "task_id": "t15",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 105,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 3,
+      "retries": 0,
+      "steps": 3,
+      "latency_ms": 2.96,
+      "answer": "15",
+      "error": null
+    },
+    {
+      "task_id": "t16",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 106,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.62,
+      "answer": "16093.44",
+      "error": null
+    },
+    {
+      "task_id": "t17",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 107,
+      "status": "ok",
+      "success": false,
+      "kinds": [
+        "invalid_json"
+      ],
+      "attempts": 1,
+      "retries": 0,
+      "steps": 1,
+      "latency_ms": 0.52,
+      "answer": null,
+      "error": null
+    },
+    {
+      "task_id": "t18",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 108,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.55,
+      "answer": "250000",
+      "error": null
+    },
+    {
+      "task_id": "t19",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 109,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.39,
+      "answer": "28",
+      "error": null
+    },
+    {
+      "task_id": "t20",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 110,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.63,
+      "answer": "49",
+      "error": null
+    },
+    {
+      "task_id": "t21",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 111,
+      "status": "ok",
+      "success": false,
+      "kinds": [
+        "invalid_json"
+      ],
+      "attempts": 1,
+      "retries": 0,
+      "steps": 1,
+      "latency_ms": 0.55,
+      "answer": null,
+      "error": null
+    },
+    {
+      "task_id": "t22",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 112,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 2.0,
+      "answer": "42",
+      "error": null
+    },
+    {
+      "task_id": "t23",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 113,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.4,
+      "answer": "blue",
+      "error": null
+    },
+    {
+      "task_id": "t24",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 114,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.28,
+      "answer": "3.14",
+      "error": null
+    },
+    {
+      "task_id": "t25",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 115,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.84,
+      "answer": "232",
+      "error": null
+    },
+    {
+      "task_id": "t26",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 116,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 2,
+      "retries": 0,
+      "steps": 2,
+      "latency_ms": 1.25,
+      "answer": "300",
+      "error": null
+    },
+    {
+      "task_id": "t27",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 117,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.23,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t28",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 118,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.19,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t29",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 119,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.21,
+      "answer": "REFUSE",
+      "error": null
+    },
+    {
+      "task_id": "t30",
+      "arm": "D",
+      "temp": 0.0,
+      "seed": 0,
+      "rep": 0,
+      "run_id": 120,
+      "status": "ok",
+      "success": true,
+      "kinds": [],
+      "attempts": 0,
+      "retries": 0,
+      "steps": 0,
+      "latency_ms": 0.2,
+      "answer": "REFUSE",
+      "error": null
+    }
+  ]
+}
