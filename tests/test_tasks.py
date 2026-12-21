@@ -19,6 +19,11 @@ TASKS = load_tasks()
 IDS = [t["id"] for t in TASKS]
 
 
+def test_committed_frozen_hash_matches_task_file():
+    assert HASH_PATH.exists(), "tasks/FROZEN.sha256 must be committed"
+    assert verify_frozen() == compute_hash(TASKS_PATH)
+
+
 def gold_run(task):
     registry = build_registry()
     with ToolContext(task["sandbox_seed"]) as ctx:
