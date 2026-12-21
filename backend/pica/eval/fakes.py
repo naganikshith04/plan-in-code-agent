@@ -15,6 +15,8 @@ from ..ollama_client import ChatResult, FakeClient, tool_call
 def _final_text(task: dict) -> str:
     if task["checker"] == "refusal":
         return "REFUSE: nothing in the available tools can do this"
+    if "answer" not in task["expected"]:
+        return "ANSWER: done"
     return f"ANSWER: {task['expected']['answer']}"
 
 
