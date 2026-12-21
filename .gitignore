@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.env
+data/
+results/fake/
+web/node_modules/
+web/.next/
+web/next-env.d.ts
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+bfcl_raw/
