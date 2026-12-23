@@ -22,10 +22,10 @@ Router accuracy against hand labels: 30/30 (100.0%).
 
 | Arm | Model | Task success (majority) | 95% Wilson | pass^k | Run success | Temp 0 | invalid_json | schema_violation | wrong_tool | wrong_value | tool_error | loop | Error rate | Retries | Steps | Latency ms | Excluded runs |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A Subject model, model-owned loop | `llama3.2` | 30/30 (100.0%) | 88.6% to 100.0% | 30/30 | 100.0% | 30/30 | 0 | 0 | 4 | 0 | 0 | 0 | 6.6% | 0.13 | 2.03 | 5 | 0 |
-| B Subject model, code-owned plan | `llama3.2` | 30/30 (100.0%) | 88.6% to 100.0% | 30/30 | 100.0% | 30/30 | 4 | 0 | 0 | 0 | 0 | 0 | 6.6% | 0.13 | 1.90 | 3 | 0 |
+| A Subject model, model-owned loop | `llama3.2` | 30/30 (100.0%) | 88.6% to 100.0% | 30/30 | 100.0% | 30/30 | 0 | 0 | 4 | 0 | 0 | 0 | 6.6% | 0.13 | 2.03 | 6 | 0 |
+| B Subject model, code-owned plan | `llama3.2` | 30/30 (100.0%) | 88.6% to 100.0% | 30/30 | 100.0% | 30/30 | 4 | 0 | 0 | 0 | 0 | 0 | 6.6% | 0.13 | 1.90 | 6 | 0 |
 | C Larger model, model-owned loop | `llama3.2` | 30/30 (100.0%) | 88.6% to 100.0% | 30/30 | 100.0% | 30/30 | 0 | 0 | 7 | 0 | 0 | 0 | 10.9% | 0.23 | 2.13 | 4 | 0 |
-| D Subject model, code-owned plan, no validation/retries | `llama3.2` | 27/30 (90.0%) | 74.4% to 96.5% | 27/30 | 90.0% | 27/30 | 3 | 0 | 0 | 0 | 0 | 0 | 5.7% | 0.00 | 1.77 | 3 | 0 |
+| D Subject model, code-owned plan, no validation/retries | `llama3.2` | 27/30 (90.0%) | 74.4% to 96.5% | 27/30 | 90.0% | 27/30 | 3 | 0 | 0 | 0 | 0 | 0 | 5.7% | 0.00 | 1.77 | 4 | 0 |
 
 Paired comparisons (McNemar exact, per-task majority outcome):
 
@@ -37,10 +37,10 @@ Paired comparisons (McNemar exact, per-task majority outcome):
 
 | Arm | Model | Task success (majority) | 95% Wilson | pass^k | Run success | Temp 0 | invalid_json | schema_violation | wrong_tool | wrong_value | tool_error | loop | Error rate | Retries | Steps | Latency ms | Excluded runs |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A Subject model, model-owned loop | `llama3.2` | 20/20 (100.0%) | 83.9% to 100.0% | 20/20 | 100.0% | 20/20 | 0 | 0 | 1 | 0 | 0 | 0 | 2.5% | 0.05 | 2.00 | 5 | 0 |
-| B Subject model, code-owned plan | `llama3.2` | 20/20 (100.0%) | 83.9% to 100.0% | 20/20 | 100.0% | 20/20 | 3 | 0 | 0 | 0 | 0 | 0 | 7.1% | 0.15 | 1.95 | 4 | 0 |
-| C Larger model, model-owned loop | `llama3.2` | 20/20 (100.0%) | 83.9% to 100.0% | 20/20 | 100.0% | 20/20 | 0 | 0 | 5 | 0 | 0 | 0 | 11.4% | 0.25 | 2.20 | 5 | 0 |
-| D Subject model, code-owned plan, no validation/retries | `llama3.2` | 18/20 (90.0%) | 69.9% to 97.2% | 18/20 | 90.0% | 18/20 | 2 | 0 | 0 | 0 | 0 | 0 | 5.6% | 0.00 | 1.80 | 3 | 0 |
+| A Subject model, model-owned loop | `llama3.2` | 20/20 (100.0%) | 83.9% to 100.0% | 20/20 | 100.0% | 20/20 | 0 | 0 | 1 | 0 | 0 | 0 | 2.5% | 0.05 | 2.00 | 7 | 0 |
+| B Subject model, code-owned plan | `llama3.2` | 20/20 (100.0%) | 83.9% to 100.0% | 20/20 | 100.0% | 20/20 | 3 | 0 | 0 | 0 | 0 | 0 | 7.1% | 0.15 | 1.95 | 7 | 0 |
+| C Larger model, model-owned loop | `llama3.2` | 20/20 (100.0%) | 83.9% to 100.0% | 20/20 | 100.0% | 20/20 | 0 | 0 | 5 | 0 | 0 | 0 | 11.4% | 0.25 | 2.20 | 4 | 0 |
+| D Subject model, code-owned plan, no validation/retries | `llama3.2` | 18/20 (90.0%) | 69.9% to 97.2% | 18/20 | 90.0% | 18/20 | 2 | 0 | 0 | 0 | 0 | 0 | 5.6% | 0.00 | 1.80 | 4 | 0 |
 
 Paired comparisons (McNemar exact, per-task majority outcome):
 
@@ -52,9 +52,9 @@ Paired comparisons (McNemar exact, per-task majority outcome):
 
 | Arm | Model | Task success (majority) | 95% Wilson | pass^k | Run success | Temp 0 | invalid_json | schema_violation | wrong_tool | wrong_value | tool_error | loop | Error rate | Retries | Steps | Latency ms | Excluded runs |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A Subject model, model-owned loop | `llama3.2` | 10/10 (100.0%) | 72.2% to 100.0% | 10/10 | 100.0% | 10/10 | 0 | 0 | 3 | 0 | 0 | 0 | 14.3% | 0.30 | 2.10 | 4 | 0 |
-| B Subject model, code-owned plan | `llama3.2` | 10/10 (100.0%) | 72.2% to 100.0% | 10/10 | 100.0% | 10/10 | 1 | 0 | 0 | 0 | 0 | 0 | 5.3% | 0.10 | 1.80 | 2 | 0 |
-| C Larger model, model-owned loop | `llama3.2` | 10/10 (100.0%) | 72.2% to 100.0% | 10/10 | 100.0% | 10/10 | 0 | 0 | 2 | 0 | 0 | 0 | 10.0% | 0.20 | 2.00 | 2 | 0 |
+| A Subject model, model-owned loop | `llama3.2` | 10/10 (100.0%) | 72.2% to 100.0% | 10/10 | 100.0% | 10/10 | 0 | 0 | 3 | 0 | 0 | 0 | 14.3% | 0.30 | 2.10 | 3 | 0 |
+| B Subject model, code-owned plan | `llama3.2` | 10/10 (100.0%) | 72.2% to 100.0% | 10/10 | 100.0% | 10/10 | 1 | 0 | 0 | 0 | 0 | 0 | 5.3% | 0.10 | 1.80 | 3 | 0 |
+| C Larger model, model-owned loop | `llama3.2` | 10/10 (100.0%) | 72.2% to 100.0% | 10/10 | 100.0% | 10/10 | 0 | 0 | 2 | 0 | 0 | 0 | 10.0% | 0.20 | 2.00 | 3 | 0 |
 | D Subject model, code-owned plan, no validation/retries | `llama3.2` | 9/10 (90.0%) | 59.6% to 98.2% | 9/10 | 90.0% | 9/10 | 1 | 0 | 0 | 0 | 0 | 0 | 5.9% | 0.00 | 1.70 | 2 | 0 |
 
 Paired comparisons (McNemar exact, per-task majority outcome):
