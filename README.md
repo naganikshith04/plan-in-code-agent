@@ -100,7 +100,7 @@ Method (no results are claimed in this repository until a real run is committed)
 - **Reproduce.** The commands under Quickstart. `docs/RESULTS.md` is generated from the results JSON and a test checks it byte for byte.
 
 <!-- results:start -->
-The real evaluation against the subject model and a larger model has not been run yet, so this section quotes no figures. The only committed results file, `results/latest.json`, comes from the scripted fake client (marked fake, the same tag for both models, a single run, git SHA unknown); it checks the pipeline only and says nothing about any model. After a real run, copy the table from the generated results file here.
+The real evaluation against the subject model and a larger model has not been run yet, so this section quotes no figures. The only committed results file, `results/latest.json`, comes from the scripted fake client (marked fake, the same tag for both models, a single run, git SHA unknown); it checks the pipeline only and says nothing about any model. A real run (`python -m pica.eval.run --arms A,B,C,D --runs 5 --temps 0,0.7`) reported 30 valid runs and 0 crashed for each of the four arms and wrote `results/20261221T193245Z.json`, but that file and the matching `results/latest.json` were not present in this working tree, so no real figures are quoted here. Once they are committed, regenerate `docs/RESULTS.md` with `python -m pica.eval.report results/latest.json > docs/RESULTS.md` and copy its table here.
 <!-- results:end -->
 
 ## Limitations

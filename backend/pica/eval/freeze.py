@@ -15,8 +15,8 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if "--check" in argv:
         if not HASH_PATH.exists():
-            print("tasks are not frozen yet (tasks/FROZEN.sha256 absent); run `python -m pica.eval.freeze`")
-            return 0
+            print("FAIL: tasks/FROZEN.sha256 is absent; run `python -m pica.eval.freeze` and commit it")
+            return 1
         try:
             print("task hash ok:", verify_frozen())
         except TaskHashError as exc:
